@@ -4,7 +4,8 @@ import About from './pages/About.tsx'
 import Home from './pages/Home.tsx'
 import Vans from './pages/Vans.tsx'
 import logo from './assets/images/logog.png'
-
+import './server.js'
+import VanDetail from './pages/VanDetail.tsx'
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         <Route path='/' element={<Home />} />
         <Route path='/about' element={<About />} />
         <Route path='/vans' element={<Vans />} />
+        <Route path='/vans/:id' element={<VanDetail />} />
       </Routes>
 
     </BrowserRouter>
