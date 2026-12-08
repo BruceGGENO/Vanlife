@@ -10,9 +10,9 @@ function App() {
 
   return (
     <BrowserRouter>
-      <header className='flex justify-between p-10 bg-[#FFF7ED]'>
+      <header className='flex justify-between p-5 md:p-10 bg-[#FFF7ED]'>
         <Link to='/'><img src={logo} className='w-50' /></Link>
-        <nav className='flex justify-between w-[10%] text-xl'>
+        <nav className='flex justify-between gap-4 text-xl'>
           <Link to='/about'>About</Link>
           <Link to='/vans'>Vans</Link>
         </nav>
