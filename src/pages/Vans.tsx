@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import '../server'
 
-type Van = {
+export type Van = {
     id: string,
     name: string,
     price: number,
     imageUrl: string,
-    type: string
+    type: string,
+    description?: string
 }
 
 function Vans() {
@@ -18,13 +20,15 @@ function Vans() {
     }, [])
 
     const vanElements = vans.map(van => (
-        <div key={van.id} className="flex flex-col gap-2">
-            <img alt={van.name} src={van.imageUrl} className='rounded-md h-70 w-80 md:w-70 md:h-60' />
-            <div className="van-info flex flex-col gap-2">
-                <h3 className='font-bold'>{van.name}</h3>
-                <p>${van.price}<span>/day</span></p>
-            </div>
-            <button className={`rounded-md text-white p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>{van.type}</button>
+        <div key={van.id} className="flex flex-col gap-2 pl-5">
+            <Link to={`/vans/${van.id}`}>
+                <img alt={van.name} src={van.imageUrl} className='rounded-md h-70 w-80 md:w-70 md:h-60' />
+                <div className="van-info flex flex-col gap-2">
+                    <h3 className='font-bold'>{van.name}</h3>
+                    <p>${van.price}<span>/day</span></p>
+                </div>
+                <button className={`rounded-md text-white p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>{van.type}</button>
+            </Link>
         </div>
     ))
 
@@ -34,6 +38,7 @@ function Vans() {
             <div className="flex flex-wrap gap-10 items-center ">
                 {vanElements}
             </div>
+
         </div>
     )
 }

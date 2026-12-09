@@ -1,4 +1,3 @@
-
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import About from './pages/About.tsx'
 import Home from './pages/Home.tsx'
@@ -6,6 +5,7 @@ import Vans from './pages/Vans.tsx'
 import logo from './assets/images/logog.png'
 import './server.js'
 import VanDetail from './pages/VanDetail.tsx'
+import Footer from './components/Footer.tsx'
 
 function App() {
 
@@ -24,6 +24,7 @@ function App() {
         <Route path='/vans' element={<Vans />} />
         <Route path='/vans/:id' element={<VanDetail />} />
       </Routes>
+      <Footer />
 
     </BrowserRouter>
   )
