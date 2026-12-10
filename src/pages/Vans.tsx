@@ -24,10 +24,10 @@ function Vans() {
             <Link to={`/vans/${van.id}`}>
                 <img alt={van.name} src={van.imageUrl} className='rounded-md h-70 w-80 md:w-70 md:h-60' />
                 <div className="van-info flex flex-col gap-2">
-                    <h3 className='font-bold'>{van.name}</h3>
+                    <h3 className='font-bold text-xl'>{van.name}</h3>
                     <p>${van.price}<span>/day</span></p>
                 </div>
-                <button className={`rounded-md text-white p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>{van.type}</button>
+                <button className={`cursor-pointer rounded-md text-white p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>{van.type}</button>
             </Link>
         </div>
     ))

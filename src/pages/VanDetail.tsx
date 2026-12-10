@@ -14,17 +14,21 @@ function VanDetail() {
 
 
   return (
-    <div className=''>
+    <div className='p-5'>
       {van ? (
-        <div className=''>
-          <img alt={van.name} src={van.imageUrl} />
-          <i className={`${van.type} selected`}>
-            {van.type}
-          </i>
-          <h2>{van.name}</h2>
-          <p className=''><span>${van.price}</span>/day</p>
-          <p>{van.description}</p>
-          <button className=''>Rent this van</button>
+        <div className='flex flex-col sm:flex-row gap-5 sm:gap-10 justify-between'>
+          <div className='flex flex-col gap-3'>
+            <img alt={van.name} src={van.imageUrl} className='w-150 rounded-xl' />
+            <button className={`cursor-pointer rounded-md text-white w-50 p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>
+              {van.type}
+            </button>
+          </div>
+          <div className='flex flex-col gap-5 sm:w-200'>
+            <h2 className='text-4xl font-bold'>{van.name}</h2>
+            <p className='text-2xl'><span className='font-bold'>${van.price}</span>/day</p>
+            <p className='text-2xl'>{van.description}</p>
+            <button className='cursor-pointer p-5 bg-amber-600 rounded-xl text-white text-xl'>Rent this van</button>
+          </div>
         </div>
       ) : <h2>Loading...</h2>}
     </div>
