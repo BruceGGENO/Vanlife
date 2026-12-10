@@ -32,9 +32,16 @@ function Vans() {
         </div>
     ))
 
+
     return (
         <div className="w-full p-5 flex flex-col justify-center gap-5">
             <h1 className='text-2xl'>Explore our van options</h1>
+            <div className='flex gap-5'>
+                <button className='bg-[#FFEAD0] p-4 rounded-md cursor-pointer' onClick={() => setVans(vans.filter(i => i.type === 'simple'))}>Simple</button>
+                <button className='bg-[#FFEAD0] p-4 rounded-md cursor-pointer' onClick={() => setVans(vans.filter(i => i.type === 'luxury'))}>Luxury</button>
+                <button className='bg-[#FFEAD0] p-4 rounded-md cursor-pointer' onClick={() => setVans(vans.filter(i => i.type === 'rugged'))}>Rugged</button>
+                <button className='cursor-pointer bg-black text-white p-3 rounded-md'>Clear all filters</button>
+            </div>
             <div className="flex flex-wrap gap-10 items-center ">
                 {vanElements}
             </div>

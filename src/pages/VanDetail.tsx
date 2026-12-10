@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Van } from './Vans'
 import '../server'
 
@@ -14,9 +15,11 @@ function VanDetail() {
 
 
   return (
-    <div className='p-5'>
+    <div className='p-5 flex flex-col gap-5'>
+      <Link to='/vans' className='text-xl'>← Back to all Vans</Link>
       {van ? (
         <div className='flex flex-col sm:flex-row gap-5 sm:gap-10 justify-between'>
+
           <div className='flex flex-col gap-3'>
             <img alt={van.name} src={van.imageUrl} className='w-150 rounded-xl' />
             <button className={`cursor-pointer rounded-md text-white w-50 p-4 ${van.type == 'simple' ? 'bg-[#E17654]' : van.type == 'luxury' ? 'bg-[#115E59]' : 'bg-[#161616]'}`}>
